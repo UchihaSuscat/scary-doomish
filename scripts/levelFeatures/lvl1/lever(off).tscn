@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4k4bl3isbuia"]
+
+[ext_resource type="PackedScene" uid="uid://b55nkuedse73a" path="res://BlenderMeshesh/lever(off).blend" id="1_c8crx"]
+
+[node name="lever(off)" instance=ExtResource("1_c8crx")]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.6, 0, 0, 0)

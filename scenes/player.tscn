@@ -1,0 +1,175 @@
+[gd_scene load_steps=12 format=3 uid="uid://c7vnfr30hiaqu"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_cpw0c"]
+[ext_resource type="Texture2D" uid="uid://dttpdc6g8bgdo" path="res://assets/gun_sprites.png" id="1_ymwrt"]
+[ext_resource type="AudioStream" uid="uid://bo53b03pv5ywv" path="res://assets/revolver_shot1.wav" id="2_2m4fu"]
+[ext_resource type="Texture2D" uid="uid://3pq1p5xetmom" path="res://assets/circle_05.png" id="3_go2ms"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xp7i8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nha0x"]
+atlas = ExtResource("1_ymwrt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c372q"]
+atlas = ExtResource("1_ymwrt")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e663b"]
+atlas = ExtResource("1_ymwrt")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_713wf"]
+atlas = ExtResource("1_ymwrt")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4rfb"]
+atlas = ExtResource("1_ymwrt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k3sq4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nha0x")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c372q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e663b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_713wf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4rfb")
+}],
+"loop": false,
+"name": &"Shoot",
+"speed": 9.0
+}]
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 6
+collision_mask = 3
+script = ExtResource("1_cpw0c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_xp7i8")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+target_position = Vector3(0, 0, -1000)
+collision_mask = 3
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GunBase" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/GunBase"]
+position = Vector2(304, -68)
+scale = Vector2(0.441406, 0.441406)
+sprite_frames = SubResource("SpriteFrames_k3sq4")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -127.0
+offset_top = -59.0
+offset_right = 127.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/DeathScreen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -43.0
+offset_right = 21.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.37828, 1.37828)
+text = "You Died"
+
+[node name="Button" type="Button" parent="CanvasLayer/DeathScreen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = -2.0
+offset_right = 27.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.29632, 1.29632)
+text = "Respawn"
+
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_go2ms")
+expand_mode = 1
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_2m4fu")
+bus = &"SFX"
+
+[node name="SpotLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.931168, 0)
+light_color = Color(0.473976, 0.473976, 0.473976, 1)
+shadow_enabled = true
+omni_range = 5.439

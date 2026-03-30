@@ -1,0 +1,189 @@
+[gd_scene load_steps=13 format=3 uid="uid://buq6ecfjlihbf"]
+
+[ext_resource type="PackedScene" uid="uid://c7vnfr30hiaqu" path="res://scenes/player.tscn" id="1_b1pyc"]
+[ext_resource type="Script" path="res://scripts/levelFeatures/lvl1/world.gd" id="1_s28ms"]
+[ext_resource type="PackedScene" uid="uid://boxwrk7fqip7i" path="res://BlenderMeshesh/map.blend" id="1_v3s3d"]
+[ext_resource type="PackedScene" uid="uid://xh8gmqkbcvfa" path="res://scenes/enemy.tscn" id="2_tb100"]
+[ext_resource type="Shader" path="res://shaders/crt.gdshader" id="3_bavt5"]
+[ext_resource type="PackedScene" uid="uid://d4k4bl3isbuia" path="res://scripts/levelFeatures/lvl1/lever(off).tscn" id="5_2i7i6"]
+[ext_resource type="PackedScene" uid="uid://pjo6wx07ebv2" path="res://scripts/levelFeatures/lvl1/lever(on).tscn" id="7_nd6nh"]
+
+[sub_resource type="Environment" id="Environment_8orjo"]
+background_mode = 1
+background_color = Color(0.0768358, 0.0768358, 0.0768358, 1)
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+volumetric_fog_density = 0.0184
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wdyoj"]
+shader = ExtResource("3_bavt5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ubh8t"]
+size = Vector2(1152, 648)
+center_offset = Vector3(576, 324, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mnkck"]
+size = Vector3(1.81689, 1.84412, 1.18555)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vglrk"]
+size = Vector3(13.5195, 1, 1.86908)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_s28ms")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8orjo")
+
+[node name="Player" parent="." instance=ExtResource("1_b1pyc")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 13.1338, 0, -13.8812)
+
+[node name="EnemyHolder" type="Node" parent="."]
+
+[node name="Enemy3" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(0.00935476, 0, -0.999957, 0, 1, 0, 0.999957, 0, 0.00935476, 0.357455, 0.118278, 12.2813)
+
+[node name="Enemy11" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.998166, 0, -0.0605433, 0, 1, 0, 0.0605433, 0, -0.998166, -9.73098, 0.118279, -8.70239)
+
+[node name="Enemy12" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.943784, 0, 0.330564, 0, 1, 0, -0.330564, 0, -0.943784, -4.25194, 0.118279, -3.08303)
+
+[node name="Enemy13" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.994504, 0, -0.104702, 0, 1, 0, 0.104702, 0, -0.994504, -12.8512, 0.118279, -4.32583)
+
+[node name="Enemy14" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.992352, 0, 0.123446, 0, 1, 0, -0.123446, 0, -0.992352, -7.10625, 0.118279, -7.4386)
+
+[node name="Enemy15" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.969634, 0, 0.244563, 0, 1, 0, -0.244563, 0, -0.969634, -6.10625, 0.118279, -11.4386)
+
+[node name="Enemy16" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.997013, 0, -0.077241, 0, 1, 0, 0.077241, 0, -0.997013, -11.1062, 0.118279, -11.4386)
+
+[node name="Enemy17" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.987067, 0, -0.160312, 0, 1, 0, 0.160312, 0, -0.987067, -12.8207, 0.118279, -8.78289)
+
+[node name="Enemy18" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.999999, 0, 0.00197232, 0, 1, 0, -0.00197232, 0, -0.999999, -8.75698, 0.118279, -2.08026)
+
+[node name="Enemy19" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.92404, 0, -0.382296, 0, 1, 0, 0.382296, 0, -0.92404, -13.0683, 0.118279, 2.22538)
+
+[node name="Enemy4" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.995901, 0, -0.0904587, 0, 1, 0, 0.0904587, 0, -0.995901, 3.10938, 0.118278, 0.465672)
+
+[node name="Enemy5" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.979901, 0, -0.199488, 0, 1, 0, 0.199488, 0, -0.979901, 1.14705, 0.118278, -1.15984)
+
+[node name="Enemy6" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(-0.999216, 0, 0.0396088, 0, 1, 0, -0.0396088, 0, -0.999216, 2.40255, 0.118276, -9.41892)
+
+[node name="Enemy7" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(0.977523, 0, 0.21083, 0, 1, 0, -0.21083, 0, 0.977523, 7.5599, 0.118276, -6.26299)
+
+[node name="Enemy8" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(0.993353, 0, 0.11511, 0, 1, 0, -0.11511, 0, 0.993353, 6.79449, 0.00851536, 0.129076)
+
+[node name="Enemy9" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(0.993527, 0, -0.113602, 0, 1, 0, 0.113602, 0, 0.993527, 6.94852, 0.00851536, 6.98852)
+
+[node name="Enemy10" parent="EnemyHolder" instance=ExtResource("2_tb100")]
+transform = Transform3D(0.995727, 0, -0.0923535, 0, 1, 0, 0.0923535, 0, 0.995727, 6.89284, 0.00851536, 3.65085)
+
+[node name="CRT" type="CanvasLayer" parent="."]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CRT"]
+material = SubResource("ShaderMaterial_wdyoj")
+mesh = SubResource("QuadMesh_ubh8t")
+
+[node name="map" parent="." instance=ExtResource("1_v3s3d")]
+transform = Transform3D(1.00516, 0, 0, 0, 1.00516, 0, 0, 0, 1.00516, 0, 0, 0)
+
+[node name="lever(off)" parent="." instance=ExtResource("5_2i7i6")]
+transform = Transform3D(-1, 0, -5.24537e-08, 0, 0.5, 0, 8.74228e-08, 0, -0.6, 7.04935, 1.1252, 8.70961)
+
+[node name="lever(on)" parent="." instance=ExtResource("7_nd6nh")]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 7.04935, 1.1252, 8.70961)
+visible = false
+
+[node name="Lever_off_interactable_area" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.54252, 1.30428, 8)
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lever_off_interactable_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.408447, -0.383118, 0.0927734)
+shape = SubResource("BoxShape3D_mnkck")
+
+[node name="LevelComplete" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.47052, -15)
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelComplete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.736328, -1.18845, -0.0518494)
+shape = SubResource("BoxShape3D_vglrk")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UWIN" type="Label" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -437.0
+offset_top = 24.0
+offset_right = 437.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 11
+theme_override_font_sizes/font_size = 20
+text = "Go to the end of the level and kill the remaining to proceed to the next lvl"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objective" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -368.0
+offset_top = -52.0
+offset_right = 368.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Objective: Find the lever, Kill all ENEMIES and get to the end of the level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="objective_Timer" type="Timer" parent="."]
+wait_time = 1.5
+autostart = true
+
+[connection signal="body_entered" from="Lever_off_interactable_area" to="." method="_on_lever_off_interactable_area_body_entered"]
+[connection signal="body_exited" from="Lever_off_interactable_area" to="." method="_on_lever_off_interactable_area_body_exited"]
+[connection signal="body_entered" from="LevelComplete" to="." method="_on_level_complete_body_entered"]
+[connection signal="timeout" from="objective_Timer" to="." method="_on_objective_timer_timeout"]
+
+[editable path="EnemyHolder/Enemy11"]
+[editable path="EnemyHolder/Enemy12"]
+[editable path="EnemyHolder/Enemy13"]
+[editable path="EnemyHolder/Enemy14"]
+[editable path="EnemyHolder/Enemy15"]
+[editable path="EnemyHolder/Enemy16"]
+[editable path="EnemyHolder/Enemy17"]
+[editable path="EnemyHolder/Enemy18"]
+[editable path="EnemyHolder/Enemy19"]

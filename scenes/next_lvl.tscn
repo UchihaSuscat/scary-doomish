@@ -1,0 +1,90 @@
+[gd_scene load_steps=7 format=3 uid="uid://bijjptfoxql8q"]
+
+[ext_resource type="Script" path="res://scripts/next_lvl.gd" id="1_2shxo"]
+[ext_resource type="Texture2D" uid="uid://bthpfvg75im8v" path="res://assets/MainMenu.png" id="2_6aw8x"]
+[ext_resource type="Script" path="res://scripts/MainMenu/TextureRect.gd" id="3_kki2h"]
+[ext_resource type="Shader" path="res://shaders/crt.gdshader" id="4_eylb2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g40if"]
+shader = ExtResource("4_eylb2")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ogqdo"]
+size = Vector2(1152, 648)
+center_offset = Vector3(576, 324, 0)
+
+[node name="NextLvl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2shxo")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6aw8x")
+expand_mode = 2
+script = ExtResource("3_kki2h")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -572.0
+offset_top = 113.0
+offset_right = 572.0
+offset_bottom = 250.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 60
+text = "NEXT LVL OR QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextLvl" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -279.0
+offset_top = -34.0
+offset_right = 279.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Next LEVEL -->"
+
+[node name="Quit" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -279.0
+offset_top = 52.0
+offset_right = 279.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="CRT" type="CanvasLayer" parent="."]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CRT"]
+material = SubResource("ShaderMaterial_g40if")
+mesh = SubResource("QuadMesh_ogqdo")
+
+[connection signal="pressed" from="NextLvl" to="." method="_on_next_lvl_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://idyva4ekl3c7"]
+
+[ext_resource type="PackedScene" uid="uid://c7vnfr30hiaqu" path="res://scenes/player.tscn" id="1_hptdd"]
+[ext_resource type="Script" path="res://scripts/lvl_2.gd" id="1_vqg17"]
+[ext_resource type="PackedScene" uid="uid://xh8gmqkbcvfa" path="res://scenes/enemy.tscn" id="2_qsb4d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5yps"]
+albedo_color = Color(0.051971, 0.051971, 0.051971, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_22xta"]
+material = SubResource("StandardMaterial3D_n5yps")
+
+[node name="lvl2" type="Node3D"]
+script = ExtResource("1_vqg17")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(20.6742, 0, 0, 0, 1.00097, 0, 0, 0, 18.5293, 0, 0, 0)
+mesh = SubResource("PlaneMesh_22xta")
+
+[node name="Player" parent="." instance=ExtResource("1_hptdd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.73689)
+
+[node name="Enemy" parent="." instance=ExtResource("2_qsb4d")]
+transform = Transform3D(-0.998865, 0, 0.0476294, 0, 1, 0, -0.0476294, 0, -0.998865, 8, 0, 0)
